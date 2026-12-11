@@ -8,12 +8,18 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace FractalPainting.Application.Actions;
 
-public class KochFractalAction : IApiAction, INeed<Palette>, INeed<IImageSettingsProvider>
+public class KochFractalAction : IApiAction//, INeed<Palette>, INeed<IImageSettingsProvider>
 {
     private readonly JsonSerializerOptions jsonSerializerOptions =
         new() { Converters = { new FigureJsonConverter() } };
     private Palette palette = null!;
     private IImageSettingsProvider imageSettingsProvider = null!;
+    
+    public KochFractalAction(IImageSettingsProvider imageSettingsProvider, Palette palette)
+    {
+        this.palette = palette;
+        this.imageSettingsProvider = imageSettingsProvider;
+    }
 
     public void SetDependency(Palette dependency)
     {

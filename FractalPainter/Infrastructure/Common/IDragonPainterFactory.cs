@@ -6,3 +6,11 @@ public interface IDragonPainterFactory
 {
     DragonPainter Create(DragonSettings settings);
 }
+
+public class DragonPainterFactory : IDragonPainterFactory
+{
+    public DragonPainter Create(DragonSettings settings)
+    {
+        
+    }
+}

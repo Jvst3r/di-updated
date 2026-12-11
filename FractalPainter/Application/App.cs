@@ -15,6 +15,7 @@ internal sealed class App
     private readonly HttpListener httpListener;
     private readonly IReadOnlyDictionary<string, IApiAction> routeActions;
 
+    /**
     public App() : this(
         new IApiAction[]
         {
@@ -27,6 +28,7 @@ internal sealed class App
         })
     {
     }
+    **/
 
     public App(IEnumerable<IApiAction> actions)
     {

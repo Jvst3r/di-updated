@@ -9,7 +9,7 @@ namespace TagCloudContainer.Models
 {
     public class WordSizeCalculator : IWordSizeCalculator
     {
-        public Dictionary<string, int> CalculateSizes()
+        public Dictionary<string, int> CalculateSizes(Dictionary<string, int> words)
         {
             throw new NotImplementedException();
         }

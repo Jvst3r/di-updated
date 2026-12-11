@@ -9,7 +9,13 @@ namespace TagCloudContainer.Models
 {
     public class WordPreProcessor : IWordPreProcessor
     {
-        private List<string> executingWords;
+        private readonly string[] executingWords;
+
+        public WordPreProcessor(string[] wordsToExecute)
+        {
+            executingWords = wordsToExecute;
+        }
+
         public List<string> ProcessWords(List<string> words) =>
                                                             ExecuteWords(words)
                                                             .Select(x => x.ToLower())

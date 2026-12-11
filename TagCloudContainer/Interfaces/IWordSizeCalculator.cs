@@ -8,6 +8,6 @@ namespace TagCloudContainer.Interfaces
 {
     public interface IWordSizeCalculator
     {
-        public Dictionary<string, int> CalculateSizes(
+        public Dictionary<string, int> CalculateSizes(Dictionary<string, int> words);
     }
 }

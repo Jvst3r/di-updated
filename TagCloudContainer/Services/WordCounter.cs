@@ -12,7 +12,11 @@ namespace TagCloudContainer.Services
     {
         public IEnumerable<WordData> CountWords(IEnumerable<string> words)
         {
-            return words.GroupBy(word => word);
+            return words
+            .GroupBy(word => word)
+            .Select(group => new WordData(
+                group.Key,
+                group.Count()));
         }
     }
 }

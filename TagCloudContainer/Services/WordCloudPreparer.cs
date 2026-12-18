@@ -4,19 +4,12 @@ using TagCloudContainer.Models;
 
 namespace TagCloudContainer.Services;
 
-public class WordCloudDataPreparer
-{
-    private readonly IFileWordsSource wordSource;
-    private readonly IWordPreProcessor wordPreProcessor;
-    private readonly IWordCounter wordCounter;
-    private readonly IWordSizeCalculator wordSizeCalculator;
-
-    public WordCloudDataPreparer(
+public class WordCloudDataPreparer(
         IFileWordsSource wordSource,
         IWordPreProcessor wordPreProcessor,
         IWordCounter wordCounter,
-        IWordSizeCalculator wordSizeCalculator);
-
+        IWordSizeCalculator wordSizeCalculator)
+{
     public WordCloudData Prepare(string filePath)
     {
         var words = wordSource.ReadFile(filePath);
@@ -24,6 +17,6 @@ public class WordCloudDataPreparer
         var frequencies = wordCounter.CountWords(processedWords);
         var sizes = wordSizeCalculator.CalculateSizes(frequencies);
 
-        return new WordCloudData(sizes);
+        return new WordCloudData(sizes.ToArray());
     }
 }

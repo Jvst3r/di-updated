@@ -6,9 +6,14 @@ using TagCloudContainer.Sources;
 
 var builder = new ContainerBuilder();
 
-// Регистрация компонентов
+builder.RegisterType<WordCloudGenerator>();
+
+
 builder.RegisterType<FileWordsSource>()
     .As<IFileWordsSource>();
+
+builder.RegisterType<LowerCaseWordProcessor>()
+    .As<IWordProcessor>();
 
 builder.RegisterType<WordPreProcessor>()
     .As<IWordPreProcessor>();

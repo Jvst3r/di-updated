@@ -8,6 +8,6 @@ namespace TagCloudContainer.Models
 {
     public record WordData(string Word,
     int Frequency,
-    double RelativeSize = null);
+    double? RelativeSize = null);
    
 }

@@ -1,18 +1,16 @@
-﻿using System;
-using FluentAssertions;
+﻿using FluentAssertions;
+using TagCloudContainer.Models;
 using TagCloudContainer.Services;
 namespace TagCloudContainerTests
 {
     [TestFixture]
     public class WordCounterTests
     {
-        private WordCounter counter;
+        private readonly WordCounter counter = new();
 
         [Test]
         public void CountWords_ReturnsCorrectWordFrequencies()
         {
-            counter = new WordCounter();
-
             var words = new List<string>
             {
                 "кот",
@@ -25,22 +23,22 @@ namespace TagCloudContainerTests
 
             var result = counter.CountWords(words);
 
-            result.Should().BeEquivalentTo(
+            result.Should()
+            .BeEquivalentTo
+            (
                 new Dictionary<string, int>
                 {
                     { "кот", 3 },
                     { "собака", 2 },
                     { "дерево", 1 }
-                });
+                }
+            );
         }
 
         [Test]
         public void CountWords_ReturnsEmptyDictionary_WhenListIsEmpty()
         {
-            counter = new WordCounter();
-            var words = new List<string>();
-
-            var result = counter.CountWords(words);
+            var result = counter.CountWords(Array.Empty<string>());
 
             result.Should().BeEmpty();
         }
@@ -48,12 +46,10 @@ namespace TagCloudContainerTests
         [Test]
         public void CountWords_ReturnsOne_WhenWordOccursOnce()
         {
-            counter = new WordCounter();
-            var words = new List<string> { "кот" };
+            var result = counter.CountWords(new[] { "кот" });
 
-            var result = counter.CountWords(words);
-
-            result.Should().ContainKey("кот").Should().Be(1);
+            result.Should().ContainSingle()
+                .Which.Should().Be(new WordData("кот", 1));
         }
     }
 }

@@ -3,17 +3,17 @@ using TagCloudContainer.Sources;
 namespace TagCloudContainerTests
 {
     [TestFixture]
+    [FixtureLifeCycle(LifeCycle.InstancePerTestCase)]
     public class FileWordsSourceTests
     {
-        private string path;
-        private FileWordsSource source;
- 
-        
+        private readonly string path = Path.GetTempFileName();
+        private readonly FileWordsSource source = new();
+
+
         [Test]
         public void ReadWords_ReturnsWordsFromFile()
         {
-            source = new();
-            path = CreateTempFile("кот", "собака", "дерево");
+            File.WriteAllLines(path, new[] { "кот", "собака", "дерево" });
 
             var result = source.ReadFile(path);
 
@@ -23,11 +23,7 @@ namespace TagCloudContainerTests
         [Test]
         public void ReadWords_ReturnsEmptyCollection_WhenFileIsEmpty()
         {
-            source = new();
-            var path = CreateTempFile();
-
             var result = source.ReadFile(path);
-            File.Delete(path);
 
             result.Should().BeEmpty();
         }
@@ -36,15 +32,6 @@ namespace TagCloudContainerTests
         public void DeleteTestFile()
         {
             File.Delete(path);
-        }
-
-        private static string CreateTempFile(params string[] words)
-        {
-            var path = Path.Combine(Path.GetTempPath(),
-                $"{Guid.NewGuid()}.txt");
-
-            File.WriteAllLines(path, words);
-            return path;
         }
     }
 }

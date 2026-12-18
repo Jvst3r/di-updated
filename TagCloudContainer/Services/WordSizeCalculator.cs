@@ -5,13 +5,11 @@ using System.Text;
 using System.Threading.Tasks;
 using TagCloudContainer.Interfaces;
 
-namespace TagCloudContainer.Models
+namespace TagCloudContainer.Services
 {
-    public class FileWordsSource : IFileWordsSource
+    public class WordSizeCalculator : IWordSizeCalculator
     {
-        public FileWordsSource() { }
-
-        public List<string> ReadFile(string file)
+        public Dictionary<string, int> CalculateSizes(Dictionary<string, int> words)
         {
             throw new NotImplementedException();
         }

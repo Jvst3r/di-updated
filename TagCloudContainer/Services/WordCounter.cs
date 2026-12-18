@@ -5,11 +5,11 @@ using System.Text;
 using System.Threading.Tasks;
 using TagCloudContainer.Interfaces;
 
-namespace TagCloudContainer.Models
+namespace TagCloudContainer.Services
 {
     public class WordCounter : IWordCounter
     {
-        public Dictionary<string, int> CountWords(List<string> words)
+        public Dictionary<string, int> CountWords(IEnumerable<string> words)
         {
             throw new NotImplementedException();
         }

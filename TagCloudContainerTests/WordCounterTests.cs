@@ -1,20 +1,17 @@
 ﻿using System;
-using TagCloudContainer.Models;
 using FluentAssertions;
+using TagCloudContainer.Services;
 namespace TagCloudContainerTests
 {
     [TestFixture]
     public class WordCounterTests
     {
         private WordCounter counter;
-        [SetUp]
-        public void Setup()
-        {
-            counter = new WordCounter();
-        }
+
         [Test]
         public void CountWords_ReturnsCorrectWordFrequencies()
         {
+            counter = new WordCounter();
 
             var words = new List<string>
             {
@@ -40,6 +37,7 @@ namespace TagCloudContainerTests
         [Test]
         public void CountWords_ReturnsEmptyDictionary_WhenListIsEmpty()
         {
+            counter = new WordCounter();
             var words = new List<string>();
 
             var result = counter.CountWords(words);
@@ -50,6 +48,7 @@ namespace TagCloudContainerTests
         [Test]
         public void CountWords_ReturnsOne_WhenWordOccursOnce()
         {
+            counter = new WordCounter();
             var words = new List<string> { "кот" };
 
             var result = counter.CountWords(words);

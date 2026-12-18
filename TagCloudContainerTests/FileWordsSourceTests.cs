@@ -1,5 +1,5 @@
-﻿using TagCloudContainer.Models;
-using FluentAssertions;
+﻿using FluentAssertions;
+using TagCloudContainer.Sources;
 namespace TagCloudContainerTests
 {
     [TestFixture]
@@ -7,16 +7,12 @@ namespace TagCloudContainerTests
     {
         private string path;
         private FileWordsSource source;
-
-        [SetUp]
-        public void Setup()
-        {
-            source = new();
-        }
+ 
         
         [Test]
         public void ReadWords_ReturnsWordsFromFile()
         {
+            source = new();
             path = CreateTempFile("кот", "собака", "дерево");
 
             var result = source.ReadFile(path);
@@ -27,10 +23,11 @@ namespace TagCloudContainerTests
         [Test]
         public void ReadWords_ReturnsEmptyCollection_WhenFileIsEmpty()
         {
-
+            source = new();
             var path = CreateTempFile();
 
             var result = source.ReadFile(path);
+            File.Delete(path);
 
             result.Should().BeEmpty();
         }

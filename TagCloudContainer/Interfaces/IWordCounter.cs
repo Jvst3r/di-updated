@@ -8,6 +8,6 @@ namespace TagCloudContainer.Interfaces
 {
     public interface IWordCounter
     {
-        public Dictionary<string, int> CountWords(List<string> words);
+        public IDictionary<string, int> CountWords(IEnumerable<string> words);
     }
 }

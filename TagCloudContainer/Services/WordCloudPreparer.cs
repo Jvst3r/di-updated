@@ -12,16 +12,10 @@ public class WordCloudDataPreparer
     private readonly IWordSizeCalculator wordSizeCalculator;
 
     public WordCloudDataPreparer(
-        FileWordsSource wordSource,
+        IFileWordsSource wordSource,
         IWordPreProcessor wordPreProcessor,
         IWordCounter wordCounter,
         IWordSizeCalculator wordSizeCalculator)
-    {
-        this.wordSource = wordSource;
-        this.wordPreProcessor = wordPreProcessor;
-        this.wordCounter = wordCounter;
-        this.wordSizeCalculator = wordSizeCalculator;
-    }
 
     public WordCloudData Prepare(string filePath)
     {

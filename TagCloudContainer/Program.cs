@@ -1,13 +1,14 @@
 ﻿using Autofac;
 using TagCloudContainer.Interfaces;
-using TagCloudContainer.Models;
+using TagCloudContainer.Processing;
 using TagCloudContainer.Services;
+using TagCloudContainer.Sources;
 
 var builder = new ContainerBuilder();
 
 // Регистрация компонентов
-builder.RegisterType<IFileWordsSource>()
-    .As<FileWordsSource>();
+builder.RegisterType<FileWordsSource>()
+    .As<IFileWordsSource>();
 
 builder.RegisterType<WordPreProcessor>()
     .As<IWordPreProcessor>();

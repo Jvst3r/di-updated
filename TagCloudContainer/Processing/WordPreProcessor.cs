@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using TagCloudContainer.Interfaces;
 
-namespace TagCloudContainer.Models
+namespace TagCloudContainer.Processing
 {
     public class WordPreProcessor : IWordPreProcessor
     {
@@ -16,12 +16,12 @@ namespace TagCloudContainer.Models
             executingWords = wordsToExecute;
         }
 
-        public List<string> ProcessWords(List<string> words) =>
+        public IEnumerable<string> ProcessWords(IEnumerable<string> words) =>
                                                             ExecuteWords(words)
                                                             .Select(x => x.ToLower())
                                                             .ToList();
 
-        private List<string> ExecuteWords(List<string> words)
+        private List<string> ExecuteWords(IEnumerable<string> words)
         {
             throw new NotImplementedException();
         }

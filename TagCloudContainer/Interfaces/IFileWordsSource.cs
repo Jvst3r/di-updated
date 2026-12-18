@@ -8,6 +8,6 @@ namespace TagCloudContainer.Interfaces
 {
     public interface IFileWordsSource 
     {
-        public List<String> ReadFile(string file);
+        public IEnumerable<String> ReadFile(string file);
     }
 }

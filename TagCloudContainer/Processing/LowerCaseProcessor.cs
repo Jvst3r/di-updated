@@ -1,10 +1,11 @@
 ﻿using TagCloudContainer.Interfaces;
-namespace TagCloudContainer.Processing
-{ 
+
+namespace TagCloudContainer.Processing;
+
 public class LowerCaseWordProcessor : IWordProcessor
 {
-    public string ProcessWord(string word)
+    public IEnumerable<string> Process(IEnumerable<string> words)
     {
-        return word.ToLowerInvariant();
+        return words.Select(word => word.ToLowerInvariant());
     }
 }

@@ -8,6 +8,7 @@ namespace TagCloudContainer.Interfaces
 {
     public interface IWordProcessor
     {
-        public string ProcessWord(string word);
+        IEnumerable<string> Process(IEnumerable<string> words);
+
     }
 }

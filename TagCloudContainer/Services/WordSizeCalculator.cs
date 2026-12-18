@@ -4,14 +4,25 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using TagCloudContainer.Interfaces;
+using TagCloudContainer.Models;
 
 namespace TagCloudContainer.Services
 {
     public class WordSizeCalculator : IWordSizeCalculator
     {
-        public Dictionary<string, int> CalculateSizes(Dictionary<string, int> words)
+        public IEnumerable<WordData> CalculateSizes(IEnumerable<WordData> words)
         {
-            throw new NotImplementedException();
+            var wordData = words.ToArray();
+
+            var maxFrequency = wordData
+                .Select(x => x.Frequency)
+                .DefaultIfEmpty(1)
+                .Max();
+
+            return wordData.Select(x => x with
+            {
+                RelativeSize = (double)x.Frequency / maxFrequency
+            });
         }
     }
 }

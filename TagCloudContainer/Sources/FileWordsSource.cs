@@ -11,9 +11,9 @@ namespace TagCloudContainer.Sources
     {
         public FileWordsSource() { }
 
-        public string ReadFile(string file)
+        public IEnumerable<string> ReadFile(string file)
         {
-            throw new NotImplementedException();
+            return File.ReadLines(file);
         }
     }
 }

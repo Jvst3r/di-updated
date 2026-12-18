@@ -15,7 +15,7 @@ public class WordCloudDataPreparer
         IFileWordsSource wordSource,
         IWordPreProcessor wordPreProcessor,
         IWordCounter wordCounter,
-        IWordSizeCalculator wordSizeCalculator)
+        IWordSizeCalculator wordSizeCalculator);
 
     public WordCloudData Prepare(string filePath)
     {

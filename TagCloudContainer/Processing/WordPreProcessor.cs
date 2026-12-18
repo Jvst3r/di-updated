@@ -9,11 +9,12 @@ namespace TagCloudContainer.Processing
 {
     public class WordPreProcessor : IWordPreProcessor
     {
-        private readonly string[] executingWords;
+        private readonly IEnumerable<string> processors;
 
-        public WordPreProcessor(string[] wordsToExecute)
+        public WordPreProcessor(IEnumerable<IWordProcessor> processors)
         {
-            executingWords = wordsToExecute;
+            processors = processors 
+                ?? throw new ArgumentNullException("Нет обработчиков");
         }
 
         public IEnumerable<string> ProcessWords(IEnumerable<string> words) =>

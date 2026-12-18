@@ -24,7 +24,6 @@ public class WordCloudDataPreparer
         var frequencies = wordCounter.CountWords(processedWords);
         var sizes = wordSizeCalculator.CalculateSizes(frequencies);
 
-
-        return new WordCloudData(frequencies, sizes);
+        return new WordCloudData(sizes);
     }
 }

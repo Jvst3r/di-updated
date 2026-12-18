@@ -12,7 +12,7 @@ namespace TagCloudContainer.Services
     {
         public IEnumerable<WordData> CountWords(IEnumerable<string> words)
         {
-            throw new NotImplementedException();
+            return words.GroupBy(word => word);
         }
     }
 }

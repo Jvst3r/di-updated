@@ -7,20 +7,15 @@ using TagCloudContainer.Interfaces;
 
 namespace TagCloudContainer.Processing
 {
-    public class WordPreProcessor : IWordPreProcessor
+    public class WordPreProcessor(IEnumerable<IWordProcessor> wordProcessors) : IWordPreProcessor
     {
-        private readonly IEnumerable<string> processors;
-
-        public WordPreProcessor(IEnumerable<IWordProcessor> processors)
-        {
-            processors = processors 
-                ?? throw new ArgumentNullException("Нет обработчиков");
-        }
-
-        public IEnumerable<string> ProcessWords(IEnumerable<string> words) =>
-                                                            ExecuteWords(words)
-                                                            .Select(x => x.ToLower())
-                                                            .ToList();
+        private readonly IEnumerable<IWordProcessor> wordProcessors;    
+        public IEnumerable<string> ProcessWords(
+            IEnumerable<string> words) =>
+                                        words.Select(word =>
+                                        wordProcessors.Aggregate(word,
+                                            (current, processor) =>
+                                                processor.ProcessWord(current)));
 
         private List<string> ExecuteWords(IEnumerable<string> words)
         {

@@ -23,16 +23,12 @@ namespace TagCloudContainerTests
 
             var result = counter.CountWords(words);
 
-            result.Should()
-            .BeEquivalentTo
-            (
-                new Dictionary<string, int>
-                {
-                    { "кот", 3 },
-                    { "собака", 2 },
-                    { "дерево", 1 }
-                }
-            );
+            result.Should().BeEquivalentTo(new[]
+            {
+                new WordData("кот", 3),
+                new WordData("собака", 2),
+                new WordData("дерево", 1)
+            });
         }
 
         [Test]

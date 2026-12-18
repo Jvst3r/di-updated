@@ -8,6 +8,8 @@ var builder = new ContainerBuilder();
 
 builder.RegisterType<WordCloudGenerator>();
 
+builder.RegisterInstance(new StopWordProcessor(new[] { "и", "в", "на", "с", "к", "из", "по" }))
+    .As<IWordProcessor>();
 
 builder.RegisterType<FileWordsSource>()
     .As<IFileWordsSource>();

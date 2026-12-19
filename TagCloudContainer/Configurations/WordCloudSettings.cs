@@ -13,5 +13,5 @@ namespace TagCloudContainer.Configurations
      int MaxFontSize = 72,
      string FontFamily = "Arial",
      string BackgroundColor = "#FFFFFF",
-     string TextColor = "#000000");
+     string TextColor = "#2563EB");
 }

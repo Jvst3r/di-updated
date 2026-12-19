@@ -39,14 +39,16 @@ namespace TagCloudContainerTests
             (
                 new IWordProcessor[]
                 {
+                    new TrimWordProcessor(),
                     new LowerCaseWordProcessor(),
+                    new StopWordProcessor(new[] { "и" })
                 }
             );
 
             var result = processor.ProcessWords(
-                new[] { "КОТ" });
+                new[] { " КОТ ", " И ", "СОБАКА" });
 
-            result.Should().Equal("кот");
+            result.Should().Equal("кот", "собака");
         }
     }
 }

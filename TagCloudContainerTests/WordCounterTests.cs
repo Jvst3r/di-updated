@@ -32,7 +32,7 @@ namespace TagCloudContainerTests
         }
 
         [Test]
-        public void CountWords_ReturnsEmptyDictionary_WhenListIsEmpty()
+        public void CountWords_ReturnsEmptyCollection_WhenListIsEmpty()
         {
             var result = counter.CountWords(Array.Empty<string>());
 

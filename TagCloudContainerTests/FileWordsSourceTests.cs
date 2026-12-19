@@ -17,7 +17,7 @@ namespace TagCloudContainerTests
 
             var result = source.ReadFile(path);
 
-            result.Should().BeEqualTo(new List<string>() { "кот", "собака", "дерево" });
+            result.Should().Equal("кот", "собака", "дерево");
         }
 
         [Test]

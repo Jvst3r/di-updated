@@ -9,6 +9,8 @@ using TagCloudContainer.Configurations;
 
 namespace TagCloudContainerTests
 {
+    [TestFixture]
+    [FixtureLifeCycle(LifeCycle.InstancePerTestCase)]
     public class SettingsReaderTests
     {
         private readonly string path = Path.GetTempFileName();

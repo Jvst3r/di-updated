@@ -37,14 +37,14 @@ namespace TagCloudContainer.Services
                     font.MeasureText(word.Word, out SKRect bounds, paint);
 
                     var size = CalculateWordSize(bounds);
-                    var leangrect = layouter.PutNextRectangle(size); //тут у меня забагалась студия, я не могу переименовать переменную :))))))
+                    var rectangle = layouter.PutNextRectangle(size);
 
 
 
-                    EnsureWordFits(leangrect, settings, word.Word);
+                    EnsureWordFits(rectangle, settings, word.Word);
 
-                    canvas.DrawText(word.Word, leangrect.Left + Padding - bounds.Left,
-                        leangrect.Top + Padding - bounds.Top, SKTextAlign.Left, font, paint);
+                    canvas.DrawText(word.Word, rectangle.Left + Padding - bounds.Left,
+                        rectangle.Top + Padding - bounds.Top, SKTextAlign.Left, font, paint);
                 }
 
                 return bitmap;

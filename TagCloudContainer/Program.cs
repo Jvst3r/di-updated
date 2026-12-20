@@ -12,7 +12,7 @@ var builder = new ContainerBuilder();
 
 builder.RegisterType<WordCloudGenerator>();
 
-var sourcesPath = Path.Combine(AppContext.BaseDirectory, "Resources");
+var resourcesPath = Path.Combine(AppContext.BaseDirectory, "Resources");
 
 
 
@@ -25,7 +25,7 @@ builder.RegisterType<TrimWordProcessor>()
 builder.RegisterType<LowerCaseWordProcessor>()
     .As<IWordProcessor>();
 
-var stopWordsPath = Path.Combine(sourcesPath, "stopwords.txt");
+var stopWordsPath = Path.Combine(resourcesPath, "stopwords.txt");
 var stopWords = File.ReadAllLines(stopWordsPath);
 
 builder
@@ -34,7 +34,7 @@ builder
     .As<IWordProcessor>();
 
 #endregion
-#region Register Services
+    #region Register Services
 builder.RegisterType<FileWordsSource>()
     .As<IFileWordsSource>();
 
@@ -43,6 +43,8 @@ builder.RegisterType<WordPreProcessor>()
 
 builder.RegisterType<WordCounter>()
     .As<IWordCounter>();
+
+builder.RegisterType<SettingsReader>();
 
 builder.RegisterType<WordSizeCalculator>()
     .As<IWordSizeCalculator>();
@@ -66,16 +68,24 @@ using var scope = container.BeginLifetimeScope();
 var preparer = scope.Resolve<WordCloudDataPreparer>();
 var cloudGenerator = scope.Resolve<WordCloudGenerator>();
 var imageSaver = scope.Resolve<IImageSaver>();
-var settings = new WordCloudSettings();
+var settingsReader = scope.Resolve<SettingsReader>();
 
-var inputPath = Path.Combine(sourcesPath, "words.txt");
+var inputPath = Path.Combine(resourcesPath, "words.txt");
+var settingsPaths = Directory.GetFiles(resourcesPath, "*.json");
 
-var prepareResult = preparer.Prepare(inputPath);
-using var bitmap = cloudGenerator.Generate(prepareResult, settings);
+var cloudData = preparer.Prepare(inputPath);
+foreach (var settingsPath in settingsPaths)
+{
+    var settings = settingsReader.Read(settingsPath);
 
-var outputPath = Path.Combine(sourcesPath, $"result{Guid.NewGuid():N}.png");
+    using var bitmap = cloudGenerator.Generate(cloudData, settings);
 
-imageSaver.Save(bitmap, outputPath);
-Console.WriteLine($"Изображение сохранено в {outputPath}");
+    var fileName = Path.GetFileNameWithoutExtension(settingsPath);
+    var outputPath = Path.Combine(resourcesPath, $"{fileName}.png");
+
+    imageSaver.Save(bitmap, outputPath);
+
+    Console.WriteLine($"Изображение сохранено в {outputPath}");
+}
 #endregion
 

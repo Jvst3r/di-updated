@@ -1,0 +1,9 @@
+﻿{
+  "Width": 1200,
+  "Height": 800,
+  "MinFontSize": 20,
+  "MaxFontSize": 100,
+  "FontFamily": "Georgia",
+  "BackgroundColor": "#18181B",
+  "TextColor": "#FACC15"
+}

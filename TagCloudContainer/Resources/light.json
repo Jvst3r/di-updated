@@ -1,0 +1,9 @@
+﻿{
+  "Width": 800,
+  "Height": 600,
+  "MinFontSize": 12,
+  "MaxFontSize": 72,
+  "FontFamily": "Arial",
+  "BackgroundColor": "#FFFFFF",
+  "TextColor": "#2563EB"
+}

@@ -15,8 +15,9 @@ namespace TagCloudContainer
             if (args.Length < 3)
             {
                 Console.Error.WriteLine(
-                    "Использование: TagCloudContainer <input.txt> " +
-                    "<outputDirectory> <settings.json> [...]");
+                    "Использование: TagCloudContainer " +
+                    "[--stopwords <stopwords.txt>] " +
+                    "<input.txt> <outputDirectory> <settings.json> [...]");
 
                 return 1;
             }

@@ -62,7 +62,7 @@ namespace TagCloudContainer
                 using var bitmap = generator.Generate(cloudData, settings);
 
                 var fileName = Path.GetFileNameWithoutExtension(settingsPath);
-                var outputPath = Path.Combine(outputDirectory, $"{fileName}.png");
+                var outputPath = Path.Combine(outputDirectory, $"{fileName}.{format}");
 
                 imageSaver.Save(bitmap, outputPath);
 

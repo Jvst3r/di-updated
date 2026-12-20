@@ -13,7 +13,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\tdd\cs\TagsCloudVisualization\TagsCloudVisualization.csproj" />
+    <ProjectReference Include="..\TagsCloudVisualization\TagsCloudVisualization.csproj" />
   </ItemGroup>
 
 </Project>

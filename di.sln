@@ -7,7 +7,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TagCloudContainer", "TagClo
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TagCloudContainerTests", "TagCloudContainerTests\TagCloudContainerTests.csproj", "{003EBBC0-C8A2-4B9A-86AD-592C93CBADDA}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TagsCloudVisualization", "..\tdd\cs\TagsCloudVisualization\TagsCloudVisualization.csproj", "{2997B5E1-8DF1-4F03-784F-35ABA31DDC9F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TagsCloudVisualization", "TagsCloudVisualization\TagsCloudVisualization.csproj", "{08302CA4-2A56-1E55-A3C8-26DEFF57D5DE}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -23,10 +23,10 @@ Global
 		{003EBBC0-C8A2-4B9A-86AD-592C93CBADDA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{003EBBC0-C8A2-4B9A-86AD-592C93CBADDA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{003EBBC0-C8A2-4B9A-86AD-592C93CBADDA}.Release|Any CPU.Build.0 = Release|Any CPU
-		{2997B5E1-8DF1-4F03-784F-35ABA31DDC9F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{2997B5E1-8DF1-4F03-784F-35ABA31DDC9F}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{2997B5E1-8DF1-4F03-784F-35ABA31DDC9F}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{2997B5E1-8DF1-4F03-784F-35ABA31DDC9F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{08302CA4-2A56-1E55-A3C8-26DEFF57D5DE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{08302CA4-2A56-1E55-A3C8-26DEFF57D5DE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{08302CA4-2A56-1E55-A3C8-26DEFF57D5DE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{08302CA4-2A56-1E55-A3C8-26DEFF57D5DE}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

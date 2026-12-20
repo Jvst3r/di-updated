@@ -20,11 +20,26 @@ namespace TagCloudContainer
 
                 return 1;
             }
+            try
+            {
+                var inputPath = args[0];
+                var outputDirectory = args[1];
+                var settingsPaths = args.Skip(2);
+                GenerateClouds(inputPath, outputDirectory, settingsPaths);
+                return 0;
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine(ex.Message);
 
-            var inputPath = args[0];
-            var outputDirectory = args[1];
-            var settingsPaths = args.Skip(2);
+                return 1;
+            }
+        }
 
+        private void GenerateClouds(string inputPath,
+            string outputDirectory,
+            IEnumerable<string> settingsPaths)
+        {
             Directory.CreateDirectory(outputDirectory);
 
             var cloudData = preparer.Prepare(inputPath);
@@ -42,8 +57,6 @@ namespace TagCloudContainer
 
                 Console.WriteLine($"Изображение сохранено в {outputPath}");
             }
-
-            return 0;
         }
     }
 }

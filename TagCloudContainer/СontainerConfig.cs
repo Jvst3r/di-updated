@@ -1,4 +1,5 @@
 ﻿using Autofac;
+using SkiaSharp;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -57,8 +58,13 @@ namespace TagCloudContainer
             builder.RegisterType<SingleColorProvider>()
                 .As<IWordColorProvider>();
 
-            builder.RegisterType<PngImageSaver>()
-                .As<IImageSaver>();
+            builder.RegisterInstance(
+                new SkiaImageSaver(SKEncodedImageFormat.Png, 100))
+                            .Keyed<IImageSaver>("png");
+
+            builder.RegisterInstance(
+                    new SkiaImageSaver(SKEncodedImageFormat.Jpeg, 90))
+                            .Keyed<IImageSaver>("jpeg");
 
             builder.RegisterType<WordCloudDataPreparer>();
             builder.RegisterType<ConsoleClient>();

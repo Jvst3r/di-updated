@@ -1,4 +1,5 @@
-﻿using TagCloudContainer.Configurations;
+﻿using Autofac.Features.Indexed;
+using TagCloudContainer.Configurations;
 using TagCloudContainer.Interfaces;
 using TagCloudContainer.Services;
 
@@ -7,7 +8,7 @@ namespace TagCloudContainer
     public class ConsoleClient(
         WordCloudDataPreparer preparer,
         WordCloudGenerator generator,
-        IImageSaver imageSaver,
+        IIndex<string, IImageSaver> imageSavers,
         SettingsReader settingsReader)
     {
         public int Run(string[] args)
@@ -48,6 +49,15 @@ namespace TagCloudContainer
             foreach (var settingsPath in settingsPaths)
             {
                 var settings = settingsReader.Read(settingsPath);
+
+                var format = settings.ImageFormat.Trim().ToLowerInvariant();
+
+                if (string.IsNullOrEmpty(format) ||
+                     !imageSavers.TryGetValue(format, out var imageSaver))
+                {
+                    throw new ArgumentException(
+                        $"Неизвестный формат изображения -{format}");
+                }
 
                 using var bitmap = generator.Generate(cloudData, settings);
 

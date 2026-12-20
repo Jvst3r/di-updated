@@ -123,6 +123,23 @@ public class IntegrationTests
         File.Exists(imagePath).Should().BeFalse();
     }
 
+    [Test]
+    public void Run_ReturnsError_WhenImageFormatIsUnsupported()
+    {
+        var settings = new WordCloudSettings(ImageFormat: "pdf");
+
+        var settingsPath = CreateSettingsFile("cloud.json", settings);
+
+        var result = client.Run(
+            [inputPath, outputDirectory, settingsPath]);
+
+        result.Should().Be(1);
+
+        Directory.GetFiles(outputDirectory)
+            .Should()
+            .BeEmpty();
+    }
+
     [TearDown]
     public void TearDown()
     {

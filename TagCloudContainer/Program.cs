@@ -8,7 +8,17 @@ var builder = new ContainerBuilder();
 
 builder.RegisterType<WordCloudGenerator>();
 
-builder.RegisterInstance(new StopWordProcessor(new[] { "и", "в", "на", "с", "к", "из", "по" }))
+builder.RegisterInstance(
+    new StopWordProcessor
+    (
+    File.ReadAllLines
+        (
+            Path.Combine(AppContext.BaseDirectory,"Resources","stopwords.txt")
+        )
+    ))
+    .As<IWordProcessor>();
+
+builder.RegisterType<TrimWordProcessor>()
     .As<IWordProcessor>();
 
 builder.RegisterType<FileWordsSource>()

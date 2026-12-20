@@ -18,7 +18,7 @@ namespace TagCloudContainer
     public static class ContainerConfig
     {
         public static string resourcesPath = Path.Combine(AppContext.BaseDirectory, "Resources");
-        public static IContainer BuildContainer(string stopWordsPath)
+        public static IContainer BuildContainer(IEnumerable<string> stopWords)
         {
             var builder = new ContainerBuilder();
 
@@ -33,8 +33,6 @@ namespace TagCloudContainer
 
             builder.RegisterType<LowerCaseWordProcessor>()
                 .As<IWordProcessor>();
-
-            var stopWords = File.ReadAllLines(stopWordsPath);
 
             builder
                 .RegisterInstance(

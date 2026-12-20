@@ -35,8 +35,9 @@ public class IntegrationTests
         ]);
 
         File.WriteAllLines(stopWordsPath, ["и", "на"]);
+        var stopWords = File.ReadAllLines(stopWordsPath);
 
-        container = ContainerConfig.BuildContainer(stopWordsPath);
+        container = ContainerConfig.BuildContainer(stopWords);
         client = container.Resolve<ConsoleClient>();
     }
 

@@ -22,6 +22,12 @@ namespace TagCloudContainer
         {
             var builder = new ContainerBuilder();
 
+            builder.RegisterType<WordCloudDataPreparer>();
+
+            builder.RegisterType<WordCloudGenerator>();
+
+            builder.RegisterType<ConsoleClient>();
+
             builder.RegisterType<TrimWordProcessor>()
                 .As<IWordProcessor>();
 

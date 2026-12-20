@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "TagCloudContainer": {
+      "commandName": "Project",
+      "commandLineArgs": "Resources/words.txt Results Resources/light.json Resources/dark.json"
+    }
+  }
+}

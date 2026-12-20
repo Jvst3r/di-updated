@@ -1,5 +1,6 @@
 ﻿using Autofac;
 using System.Drawing;
+using TagCloudContainer;
 using TagCloudContainer.Configurations;
 using TagCloudContainer.Interfaces;
 using TagCloudContainer.Processing;
@@ -17,7 +18,7 @@ var resourcesPath = Path.Combine(AppContext.BaseDirectory, "Resources");
 
 
 
-#region Register Word Processors
+    #region Register Word Processors
 
 builder.RegisterType<TrimWordProcessor>()
     .As<IWordProcessor>();
@@ -56,36 +57,17 @@ builder.RegisterType<PngImageSaver>()
     .As<IImageSaver>();
 
 builder.RegisterType<WordCloudDataPreparer>();
-
+builder.RegisterType<ConsoleClient>();
 builder.RegisterInstance<Func<Point, ICircularCloudLayouter>>(
     center => new CircularCloudLayouter(center));
 #endregion
-#region Work
+    #region Client Work
 using var container = builder.Build();
 
 using var scope = container.BeginLifetimeScope();
 
-var preparer = scope.Resolve<WordCloudDataPreparer>();
-var cloudGenerator = scope.Resolve<WordCloudGenerator>();
-var imageSaver = scope.Resolve<IImageSaver>();
-var settingsReader = scope.Resolve<SettingsReader>();
+var client = scope.Resolve<ConsoleClient>();
 
-var inputPath = Path.Combine(resourcesPath, "words.txt");
-var settingsPaths = Directory.GetFiles(resourcesPath, "*.json");
-
-var cloudData = preparer.Prepare(inputPath);
-foreach (var settingsPath in settingsPaths)
-{
-    var settings = settingsReader.Read(settingsPath);
-
-    using var bitmap = cloudGenerator.Generate(cloudData, settings);
-
-    var fileName = Path.GetFileNameWithoutExtension(settingsPath);
-    var outputPath = Path.Combine(resourcesPath, $"{fileName}.png");
-
-    imageSaver.Save(bitmap, outputPath);
-
-    Console.WriteLine($"Изображение сохранено в {outputPath}");
-}
+return client.Run(args);
 #endregion
 
